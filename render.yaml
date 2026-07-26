@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ksp-sentinel-ai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn "app:create_app()" --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    envVars:
+      - key: CATALYST_PROJECT_ID
+        sync: false
+      - key: CATALYST_ORG_ID
+        sync: false
+      - key: CATALYST_ACCESS_TOKEN
+        sync: false
+      - key: CATALYST_REFRESH_TOKEN
+        sync: false
+      - key: CATALYST_CLIENT_ID
+        sync: false
+      - key: CATALYST_CLIENT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+    healthCheckPath: /health

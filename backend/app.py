@@ -8,6 +8,7 @@ Main server setup, route blueprints, static file serving, and error handling.
 import logging
 import os
 from flask import Flask, jsonify, render_template
+from flask_cors import CORS
 from routes import chat_bp
 from config import Config
 
@@ -46,13 +47,24 @@ def create_app():
     )
     app.config.from_object(Config)
 
+    # Enable CORS for all routes (allows Catalyst frontend to call Render backend)
+    CORS(app, resources={r"/*": {"origins": "*"}})
+
     # 3. Register route blueprints
     app.register_blueprint(chat_bp)
 
-    # 4. Root web landing route serving SPA Single Page Application
+    # 4. Health check endpoint (required by Render.com)
+    @app.route('/health', methods=['GET'])
+    def health():
+        return jsonify({"status": "ok", "service": "KSP Sentinel AI"}), 200
+
+    # 5. Root web landing route serving SPA Single Page Application
     @app.route('/', methods=['GET'])
     def home():
-        return render_template('index.html')
+        try:
+            return render_template('index.html')
+        except Exception:
+            return jsonify({"status": "ok", "message": "KSP Sentinel AI Backend is running. Connect your frontend."}), 200
 
     # 5. Global Exception Handlers
     @app.errorhandler(404)
@@ -73,6 +85,7 @@ def create_app():
 
 
 if __name__ == '__main__':
-    # Launch development command server on port 5000
+    # Launch server — use PORT env var for Render.com, fallback to 5000 for local dev
     server_app = create_app()
-    server_app.run(host='0.0.0.0', port=5000, debug=False, use_reloader=False)
+    port = int(os.environ.get('PORT', 5000))
+    server_app.run(host='0.0.0.0', port=port, debug=False, use_reloader=False)

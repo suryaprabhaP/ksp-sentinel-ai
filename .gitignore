@@ -37,7 +37,7 @@ logs/
 
 # ─── Node.js / Frontend ──────────────────────────────────────
 frontend/node_modules/
-frontend/dist/
+# frontend/dist/ - kept in git for Catalyst Static deployment
 frontend/dist-ssr/
 frontend/*.local
 npm-debug.log*

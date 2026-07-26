@@ -1,0 +1,72 @@
+# =============================================================
+# KSP Sentinel AI — Root .gitignore
+# =============================================================
+
+# ─── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Environment & Secrets ───────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.secret
+
+# ─── Large AI/ML Files ───────────────────────────────────────
+backend/rag_vectors.npy
+backend/rag_store.json
+backend/isolated_workspaces/
+
+# ─── Databases (keep crime.db for demo, exclude others) ──────
+backend/database.db
+
+# ─── Logs ────────────────────────────────────────────────────
+*.log
+backend/logs/
+logs/
+
+# ─── Node.js / Frontend ──────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── Editor & OS ─────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+desktop.ini
+
+# ─── Zoho Catalyst ───────────────────────────────────────────
+# Keep .catalystrc for project config reference
+
+# ─── Test & Cache ────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+*.pyc
+
+# ─── Scripts outputs ─────────────────────────────────────────
+output/
+walkthrough_ai/
